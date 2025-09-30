@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Islam ki shehzadii — A Special Place</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== BASE RESET ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',sans-serif;
+      color:#fff;
+      background:#070617;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+      line-height:1.35;
+    }
+
+    /* ====== FULLSCREEN LAYERED BACKGROUND ====== */
+    .bg-wrap{
+      position:fixed;inset:0;z-index:0;overflow:hidden;
+      pointer-events:none;
+      display:block;
+    }
+
+    /* big cinematic image layer (change url if you want) */
+    .bg-image{
+      position:absolute;inset:0;
+      background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=8e83d534e8b6f2c4c5a7b6c9c2b0a4f4');
+      background-size:cover;background-position:center;
+      filter:brightness(.28) saturate(.9) contrast(.95) blur(0.8px);
+      transform:translateZ(0);
+      will-change:transform;
+    }
+
+    /* soft gradient overlay */
+    .bg-gradient{
+      position:absolute;inset:0;
+      background: linear-gradient(180deg, rgba(8,9,35,0.25) 0%, rgba(6,6,20,0.7) 60%, rgba(10,6,20,0.9) 100%);
+      mix-blend-mode:normal;
+    }
+
+    /* glow layer with blend-mode for cinematic light */
+    .bg-glow{
+      position:absolute;left:-10%;top:-20%;width:120%;height:140%;
+      background: radial-gradient(closest-side, rgba(255,120,180,0.14), transparent 20%),
+                  radial-gradient(closest-side, rgba(120,140,255,0.08), transparent 18%);
+      filter:blur(40px);
+      transform: translateY(0);
+      will-change:transform;
+      mix-blend-mode:screen;
+      opacity:0.95;
+    }
+
+    /* floating soft particles (CSS created via JS) */
+    .particle { position:absolute;border-radius:50%;mix-blend-mode:screen; filter: blur(6px); opacity:.9; }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      position:fixed;top:18px;left:50%;transform:translateX(-50%);
+      z-index:50;
+      width:92%;max-width:1100px;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:12px 18px;border-radius:14px;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: 0 6px 30px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .brand{
+      display:flex;gap:12px;align-items:center;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:12px;
+      background: linear-gradient(135deg,#ff69b4,#8a66ff);
+      display:flex;align-items:center;justify-content:center;font-weight:700;
+      font-family:'Playfair Display',serif;font-size:18px;color:#fff;
+      box-shadow: 0 6px 18px rgba(138,102,255,0.14);
+    }
+    .brand h3{font-family:'Playfair Display',serif;margin-left:6px;font-size:18px;color:#ffd6eb}
+
+    /* desktop menu */
+    .menu {
+      display:flex;gap:18px;align-items:center;
+    }
+    .menu a{
+      text-decoration:none;color:rgba(255,255,255,0.92);
+      font-weight:600;padding:8px 12px;border-radius:10px;transition:all .25s;
+    }
+    .menu a:hover{ background: rgba(255,255,255,0.03); color:#ffb6dc; transform:translateY(-2px);}
+
+    /* CTA in nav */
+    .nav-cta{
+      padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#ff66b2,#7b5bff);
+      box-shadow:0 6px 18px rgba(123,91,255,0.16);
+      color:#fff;text-decoration:none;font-weight:700;
+    }
+
+    /* mobile hamburger */
+    .hamburger{display:none;cursor:pointer;width:46px;height:46px;border-radius:10px;align-items:center;justify-content:center}
+    .hamburger .bar{width:22px;height:2px;background:#fff;display:block;transition:all .25s;border-radius:2px}
+    .hamburger.open .bar:nth-child(1){transform:translateY(6px) rotate(45deg)}
+    .hamburger.open .bar:nth-child(2){opacity:0}
+    .hamburger.open .bar:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+    @media (max-width:880px){
+      .menu{display:none}
+      .hamburger{display:flex}
+      nav{padding:10px 12px}
+    }
+
+    /* mobile slide menu */
+    .mobile-nav {
+      position:fixed;right:18px;top:76px;z-index:55;
+      width:230px;background:linear-gradient(180deg, rgba(10,8,20,0.85), rgba(10,8,20,0.98));
+      border-radius:12px;padding:14px;backdrop-filter: blur(6px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);display:none;
+    }
+    .mobile-nav.active{display:block}
+    .mobile-nav a{display:block;color:#fff;padding:10px 8px;border-radius:8px;text-decoration:none;margin-bottom:6px}
+    .mobile-nav a:hover{background:rgba(255,255,255,0.03);color:#ffb6dc}
+
+    /* ====== HERO CENTERPIECE ====== */
+    .hero-wrap{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 20px 60px;z-index:10;
+      position:relative;
+    }
+
+    .card {
+      width:100%;max-width:980px;padding:34px;border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 30px 80px rgba(2,2,10,0.6);
+      backdrop-filter: blur(8px) saturate(120%);
+      display:grid;grid-template-columns: 1fr 420px;gap:28px;align-items:center;
+    }
+
+    @media(max-width:980px){
+      .card{grid-template-columns:1fr; padding:26px}
+    }
+
+    /* left: text area */
+    .hero-left h1{
+      font-family:'Playfair Display',serif;font-size:44px;line-height:1.03;margin-bottom:12px;color:#fff;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    }
+    .subline{color:#f6e8f2;font-size:18px;margin-bottom:16px;opacity:0.95}
+    .verse{
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);font-style:italic;color:#e9e6ff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      margin-bottom:16px;
+    }
+    .typewriter{font-size:16px;color:#ffdcee;margin-bottom:18px;min-height:28px}
+
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none;
+      transition:all .25s;display:inline-flex;align-items:center;gap:10px;
+      box-shadow:0 12px 30px rgba(123,91,255,0.14);
+    }
+    .btn-primary{background:linear-gradient(90deg,#ff66b2,#7b5bff);color:#fff}
+    .btn-outline{border:1px solid rgba(255,255,255,0.06);color:#fff;background:transparent}
+
+    .btn-primary:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(123,91,255,0.2)}
+    .btn-outline:hover{background:rgba(255,255,255,0.03);transform:translateY(-2px)}
+
+    /* right: photo & mini gallery */
+    .hero-right{display:flex;flex-direction:column;gap:14px;align-items:center}
+    .portrait{
+      width:100%;max-width:360px;height:360px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);
+      box-shadow:0 18px 40px rgba(2,2,10,0.6);background-size:cover;background-position:center;
+      transform:translateY(0);transition:transform .6s;
+    }
+    .portrait:hover{transform:translateY(-6px) rotate(-0.8deg)}
+    .small-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+    .small-grid img{width:100%;height:86px;object-fit:cover;border-radius:10px;box-shadow:0 10px 26px rgba(2,2,10,0.4)}
+
+    /* subtle footer note */
+    .credit{margin-top:12px;font-size:13px;color:rgba(255,255,255,0.6)}
+
+    /* reveal animations */
+    .reveal{opacity:0;transform:translateY(20px);transition:all .9s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* small helper */
+    .muted{color:rgba(255,255,255,0.6);font-size:14px}
+
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND LAYERS -->
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="bg-image" id="bgImage"></div>
+    <div class="bg-gradient"></div>
+    <div class="bg-glow" id="bgGlow"></div>
+    <!-- particle container (JS will append) -->
+    <div id="particles"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="brand">
+      <div class="logo">MQ</div>
+      <h3>Islam ki shehzadii</h3>
+    </div>
+
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="note.html">Notes</a>
+      <a href="CONTACT.HTML">Contact</a>
+    </div>
+
+    <a class="nav-cta" href="https://www.instagram.com/choti_duniya001?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Message on Instagram</a>
+
+    <div class="hamburger" id="hamburger" aria-label="menu button">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="note.html">Notes</a>
+      <a href="CONTACT.HTML">Contact</a>
+      <a class="nav-cta" href="https://www.instagram.com/choti_duniya001?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="display:inline-block;margin-top:8px;text-align:center">Message</a>
+    </div>
+  </nav>
+
+  <!-- HERO / MAIN -->
+  <main class="hero-wrap">
+    <div class="card reveal" id="mainCard">
+
+      <!-- LEFT: text -->
+      <div class="hero-left">
+        <h1 id="title">Islam ki shehzadii  Blessing Worth A Thousand Duas</h1>
+        <div class="subline">"Har muskurahat ek shukr hai, har saans ek amanat." ✨</div>
+
+        <div class="verse">
+          <strong>“Aur Allah hi hai jo dilon ko jodta hai.”</strong>
+          <div style="font-size:13px;color:rgba(255,255,255,0.72);margin-top:6px">— Qur'an 8:63</div>
+        </div>
+
+        <div class="typewriter" id="typewriter"></div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/choti_duniya001?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">💌 Message on Instagram</a>
+        </div>
+
+        <div class="credit muted" style="margin-top:16px">Designed with duas • Halal, respectful & pure intentions</div>
+      </div>
+
+      <!-- RIGHT: portrait + mini grid -->
+      <div class="hero-right">
+        <div class="portrait" id="portrait" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c6076c9b4b9a8f5f6b9a5bb5a1e4e8e');"></div>
+
+        <div class="small-grid">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=827ad3b7f7d3b5e2c6e6f1a3b2c1d4a1" alt="">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b5c7a7d1c6a4b2f3d1e8c4b0a5f6e7d" alt="">
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    /* ============================
+       NAVBAR - mobile toggle + animation
+       ============================ */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', ()=> {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('active');
+    });
+
+    /* CLOSE mobile menu on link click (delegation) */
+    mobileNav.addEventListener('click', (e)=>{
+      if(e.target.tagName === 'A'){
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('active');
+      }
+    });
+
+    /* ============================
+       Subtle parallax of background when mouse moves
+       ============================ */
+    const bgImage = document.getElementById('bgImage');
+    const bgGlow = document.getElementById('bgGlow');
+
+    document.addEventListener('mousemove', (e)=>{
+      const x = (e.clientX / window.innerWidth - 0.5) * 20; // -10..10
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      bgImage.style.transform = `translate(${x * 0.6}px, ${y * 0.35}px) scale(1.02)`;
+      bgGlow.style.transform = `translate(${x * -1.6}px, ${y * -1.1}px)`;
+    });
+
+    /* ============================
+       TYPEWRITER effect (array of lines)
+       ============================ */
+    const lines = [
+      "Har pal tumhari khushi ke liye ek nayi dua karta hoon.",
+      "Niyat saaf, irade halal — bas duaon mein yaad rakhna."
+    ];
+    const twElem = document.getElementById('typewriter');
+    let li = 0, ci = 0, forward = true;
+
+    function typeLoop(){
+      const current = lines[li];
+      if(forward){
+        ci++;
+        twElem.textContent = current.slice(0,ci);
+        if(ci === current.length){ forward=false; setTimeout(typeLoop,1200); return;}
+      } else {
+        ci--;
+        twElem.textContent = current.slice(0,ci);
+        if(ci === 0){ forward=true; li = (li+1) % lines.length; setTimeout(typeLoop,300); return;}
+      }
+      setTimeout(typeLoop, 45);
+    }
+    typeLoop();
+
+    /* ============================
+       Reveal on load using IntersectionObserver
+       ============================ */
+    const revealEl = document.getElementById('mainCard');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){ ent.target.classList.add('show'); }
+      });
+    }, {threshold:0.2});
+    io.observe(revealEl);
+
+    /* ============================
+       Particle generator (soft glows + hearts)
+       - creates mixed small particles with slow float
+       ============================ */
+    const particlesRoot = document.getElementById('particles');
+
+    function createParticle({size=12, left, top, color='rgba(255,150,200,0.12)', blur=20, duration=12000} = {}) {
+      const el = document.createElement('div');
+      el.classList.add('particle');
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+      el.style.left = left + 'vw';
+      el.style.top = top + 'vh';
+      el.style.background = color;
+      el.style.filter = `blur(${blur}px)`;
+      el.style.opacity = (0.06 + Math.random()*0.25);
+      el.style.transition = `transform ${duration}ms linear, opacity ${duration}ms linear`;
+      particlesRoot.appendChild(el);
+
+      // animate upward & side drift
+      requestAnimationFrame(()=>{
+        el.style.transform = `translateY(${- (30 + Math.random()*50)}vh) translateX(${(-10 + Math.random()*20)}vw)`;
+        el.style.opacity = 0;
+      });
+
+      setTimeout(()=> el.remove(), duration + 500);
+    }
+
+    // hearts (small rotated squares to mimic heart glow)
+    function createHeartGlow(){
+      const left = Math.random()*100;
+      const top = 110; // spawn below viewport
+      createParticle({
+        size: 22 + Math.random()*18, left, top,
+        color: 'rgba(255,110,170,0.12)', blur: 26,
+        duration: 9000 + Math.random()*7000
+      });
+    }
+
+    // tiny stars
+    function createStarTiny(){
+      const left = Math.random()*100;
+      const top = Math.random()*100;
+      createParticle({
+        size: 4 + Math.random()*4, left, top,
+        color: 'rgba(255,255,255,0.12)', blur: 6,
+        duration: 5000 + Math.random()*3000
+      });
+    }
+
+    // schedule particles
+    setInterval(createHeartGlow, 700);
+    setInterval(createStarTiny, 360);
+
+    /* create some initial particles to fill scene */
+    for(let i=0;i<8;i++){ createStarTiny(); }
+    for(let i=0;i<5;i++){ createHeartGlow(); }
+
+    /* ============================
+       small nicety: make portrait image simple parallax on scroll
+       ============================ */
+    const portrait = document.getElementById('portrait');
+    window.addEventListener('scroll', ()=> {
+      const rect = portrait.getBoundingClientRect();
+      const center = window.innerHeight/2;
+      const dist = rect.top - center;
+      portrait.style.transform = `translateY(${dist* -0.03}px)`;
+    });
+
+    /* ============================
+       Accessibility: close mobile nav on ESC
+       ============================ */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){ hamburger.classList.remove('open'); mobileNav.classList.remove('active'); }
+    });
+
+  </script>
+</body>
+</html>
